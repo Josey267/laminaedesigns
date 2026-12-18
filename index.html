@@ -142,6 +142,20 @@
       background-size: 18px 18px;
     }
 
+    /* Palette swatch active state */
+    .swatch-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      border-color: #B8935A;
+    }
+    .swatch-card.is-selected {
+      border-color: #C67D63;
+      background-color: rgba(242, 226, 220, 0.45);
+      box-shadow: 0 6px 18px -8px rgba(198, 125, 99, 0.35);
+    }
+
     /* Modal animation */
     #preview-modal {
       transition: opacity 0.25s ease;
@@ -199,6 +213,7 @@
         <a href="#portfolio" class="hover:text-gold-dark transition-colors">Portfolio</a>
         <a href="#packages" class="hover:text-gold-dark transition-colors">Packages</a>
         <a href="#order" class="hover:text-gold-dark transition-colors">Order</a>
+        <a href="#about-terms" class="hover:text-gold-dark transition-colors">About &amp; Terms</a>
       </nav>
 
       <!-- Header CTA + Mobile Menu Button -->
@@ -227,6 +242,7 @@
       <a href="#portfolio" class="mobile-nav-link block text-xs uppercase tracking-[0.18em] text-charcoal-soft hover:text-gold-dark py-1.5">Portfolio</a>
       <a href="#packages" class="mobile-nav-link block text-xs uppercase tracking-[0.18em] text-charcoal-soft hover:text-gold-dark py-1.5">Packages</a>
       <a href="#order" class="mobile-nav-link block text-xs uppercase tracking-[0.18em] text-charcoal-soft hover:text-gold-dark py-1.5">Order</a>
+      <a href="#about-terms" class="mobile-nav-link block text-xs uppercase tracking-[0.18em] text-charcoal-soft hover:text-gold-dark py-1.5">About &amp; Terms</a>
       <a href="#order" class="mobile-nav-link block w-full text-center mt-2 px-5 py-2.5 rounded-full bg-charcoal text-cream text-xs uppercase tracking-[0.16em]">Order Now</a>
     </div>
   </header>
@@ -397,58 +413,65 @@
             Simple, Transparent Packages
           </h2>
           <p class="mt-4 text-sm sm:text-base text-charcoal-soft font-light leading-relaxed">
-            Choose the bundle that fits your celebration. Every card is custom-designed from scratch to reflect your unique style.
+            Choose your event size and bundle below. Every card is custom-designed from scratch to reflect your unique celebration.
           </p>
         </div>
 
+        <!-- Event Size Toggle (Small vs Grand) -->
+        <div class="mt-9 flex justify-center reveal">
+          <div
+            role="tablist"
+            aria-label="Event size pricing tiers"
+            class="inline-flex flex-col sm:flex-row p-1.5 rounded-3xl sm:rounded-full bg-ivory border border-gold/25 shadow-sm w-full sm:w-auto gap-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tier-toggle="small"
+              class="tier-toggle-btn px-5 sm:px-6 py-2.5 rounded-full text-xs font-medium tracking-[0.08em] transition-all cursor-pointer text-charcoal-soft hover:text-charcoal"
+            >
+              Small Events
+              <span class="block sm:inline text-[10px] font-light opacity-75 sm:ml-1">(Birthdays, Showers, Dinners)</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-tier-toggle="grand"
+              class="tier-toggle-btn px-5 sm:px-6 py-2.5 rounded-full text-xs font-medium tracking-[0.08em] transition-all cursor-pointer bg-charcoal text-cream shadow-sm"
+            >
+              Grand Events
+              <span class="block sm:inline text-[10px] font-light opacity-75 sm:ml-1">(Weddings, Graduations, Send-Offs)</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Side-by-Side Comparison Cards -->
-        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-9 items-stretch">
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-9 items-stretch">
 
           <!-- Standard Package -->
           <div class="reveal bg-white rounded-3xl border border-gold/25 p-8 sm:p-10 shadow-sm flex flex-col justify-between hover:shadow-xl transition-shadow duration-300">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-serif text-2xl sm:text-3xl text-charcoal">Standard Package</h3>
-                <span class="px-3 py-1 rounded-full bg-ivory text-[10px] uppercase tracking-[0.16em] text-charcoal-soft font-medium">
-                  Single Event
+                <span id="std-badge" class="px-3 py-1 rounded-full bg-ivory text-[10px] uppercase tracking-[0.16em] text-charcoal-soft font-medium whitespace-nowrap">
+                  Single Grand Event
                 </span>
               </div>
-              <p class="mt-2 text-xs sm:text-sm text-charcoal-soft font-light">
-                Ideal for a single gathering where you need one stunning, ready-to-share digital invitation.
+              <p id="std-desc" class="mt-2 text-xs sm:text-sm text-charcoal-soft font-light">
+                Ideal for a single grand celebration where you need one stunning, ready-to-share digital invitation.
               </p>
 
               <!-- Price -->
               <div class="mt-7 pb-7 border-b border-gold/15 flex items-baseline gap-2">
-                <span class="font-serif text-4xl sm:text-5xl text-charcoal">49,999</span>
-                <span class="text-xs uppercase tracking-[0.2em] text-gold-dark font-semibold">TSH</span>
+                <span id="std-price" class="font-serif text-4xl sm:text-5xl text-charcoal">49,999</span>
+                <span class="text-xs uppercase tracking-[0.2em] text-gold-dark font-semibold">TZS</span>
               </div>
 
               <!-- Feature List -->
-              <ul class="mt-7 space-y-4 text-sm text-charcoal-soft">
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>Custom digital invitation card</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>Designed for a single event</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>Ready-to-share HD format (WhatsApp &amp; social media)</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>1 round of revisions</span>
-                </li>
+              <ul id="std-features" class="mt-7 space-y-4 text-sm text-charcoal-soft">
+                <!-- Populated dynamically by JS -->
               </ul>
             </div>
 
@@ -476,48 +499,19 @@
               </div>
 
               <h3 class="font-serif text-2xl sm:text-3xl text-cream">Premium Package</h3>
-              <p class="mt-2 text-xs sm:text-sm text-cream/70 font-light">
+              <p id="prm-desc" class="mt-2 text-xs sm:text-sm text-cream/70 font-light">
                 The complete celebration suite for hosts who want matching invitations, thank-you cards, and multi-event coverage.
               </p>
 
               <!-- Price -->
               <div class="mt-7 pb-7 border-b border-cream/15 flex items-baseline gap-2">
-                <span class="font-serif text-4xl sm:text-5xl text-cream">99,999</span>
-                <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">TSH</span>
+                <span id="prm-price" class="font-serif text-4xl sm:text-5xl text-cream">99,999</span>
+                <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">TZS</span>
               </div>
 
               <!-- Feature List -->
-              <ul class="mt-7 space-y-4 text-sm text-cream/90">
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>Custom digital invitation card</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>Matching custom thank-you card</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>Coverage for multiple events</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-terracotta shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-                  </svg>
-                  <span><strong class="text-gold font-medium">Bonus Perk:</strong> 1 free additional card to be used on any future date</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span>Priority delivery &amp; 3 rounds of revisions</span>
-                </li>
+              <ul id="prm-features" class="mt-7 space-y-4 text-sm text-cream/90">
+                <!-- Populated dynamically by JS -->
               </ul>
             </div>
 
@@ -546,139 +540,364 @@
             Let's Design Your Card
           </h2>
           <p class="mt-4 text-sm sm:text-base text-charcoal-soft font-light leading-relaxed max-w-xl mx-auto">
-            Fill in your event details below. Send directly via WhatsApp for the fastest response, or submit an inquiry right here.
+            Customize your event size, colors, dress code, venue, and schedule below. Send directly via WhatsApp for the fastest response, or submit your booking summary right here.
           </p>
         </div>
 
         <!-- Instant Confirmation Banner (hidden until submitted) -->
         <div
           id="order-confirmation"
-          class="hidden mt-8 rounded-2xl bg-white border border-gold p-6 text-center shadow-sm"
+          class="hidden mt-8 rounded-2xl bg-white border border-gold p-6 sm:p-8 text-left shadow-sm"
         >
-          <div class="mx-auto w-11 h-11 rounded-full bg-blush flex items-center justify-center text-terracotta mb-3">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-            </svg>
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-11 h-11 rounded-full bg-blush flex items-center justify-center text-terracotta">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="w-full">
+              <h3 class="font-serif text-xl sm:text-2xl text-charcoal">Thank you! Your inquiry has been received.</h3>
+              <p class="mt-1 text-xs sm:text-sm text-charcoal-soft font-light">
+                We'll reach out shortly via WhatsApp or phone to confirm your custom design. Here is a summary of your booking:
+              </p>
+              <div id="confirmation-details" class="mt-4 rounded-xl bg-cream border border-gold/20 p-4 text-xs sm:text-sm text-charcoal space-y-1.5"></div>
+            </div>
           </div>
-          <h3 class="font-serif text-xl text-charcoal">Thank you! Your inquiry is ready.</h3>
-          <p id="confirmation-details" class="mt-2 text-xs sm:text-sm text-charcoal-soft font-light leading-relaxed">
-            We've received your request and will reach out shortly via WhatsApp or phone to confirm your design details.
-          </p>
         </div>
 
         <!-- Order Form Card -->
         <form
           id="order-form"
-          class="reveal mt-10 bg-white rounded-3xl border border-gold/25 p-6 sm:p-10 shadow-sm space-y-6"
+          class="reveal mt-10 bg-white rounded-3xl border border-gold/25 p-6 sm:p-10 shadow-sm space-y-8"
         >
-          <!-- Package Selector Toggle -->
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-3">
-              Selected Package
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="cursor-pointer">
-                <input type="radio" name="package" value="Standard Package — 49,999 TSH" class="peer sr-only" checked />
-                <div class="rounded-2xl border-2 border-ivory bg-cream/60 p-4 transition-all peer-checked:border-gold peer-checked:bg-blush/35">
-                  <div class="flex items-center justify-between">
-                    <span class="font-serif text-base text-charcoal">Standard</span>
-                    <span class="text-xs font-semibold text-gold-dark">49,999 TSH</span>
-                  </div>
-                  <p class="mt-1 text-[11px] text-charcoal-soft">Single event invitation card</p>
-                </div>
+          <!-- 1. Event Size & Package Selection -->
+          <div class="space-y-5">
+            <div>
+              <label class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-3">
+                1. Event Size
               </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="eventSize" value="small" class="peer sr-only" />
+                  <div class="rounded-2xl border-2 border-ivory bg-cream/60 px-4 py-3.5 transition-all peer-checked:border-gold peer-checked:bg-blush/35 flex items-center justify-between">
+                    <div>
+                      <span class="font-serif text-base text-charcoal">Small Events</span>
+                      <p class="text-[11px] text-charcoal-soft">Birthdays, showers, dinners</p>
+                    </div>
+                    <span class="w-4 h-4 rounded-full border-2 border-gold/50 peer-checked:border-gold"></span>
+                  </div>
+                </label>
 
-              <label class="cursor-pointer">
-                <input type="radio" name="package" value="Premium Package — 99,999 TSH" class="peer sr-only" />
-                <div class="rounded-2xl border-2 border-ivory bg-cream/60 p-4 transition-all peer-checked:border-gold peer-checked:bg-blush/35">
-                  <div class="flex items-center justify-between">
-                    <span class="font-serif text-base text-charcoal">Premium</span>
-                    <span class="text-xs font-semibold text-gold-dark">99,999 TSH</span>
+                <label class="cursor-pointer">
+                  <input type="radio" name="eventSize" value="grand" class="peer sr-only" checked />
+                  <div class="rounded-2xl border-2 border-ivory bg-cream/60 px-4 py-3.5 transition-all peer-checked:border-gold peer-checked:bg-blush/35 flex items-center justify-between">
+                    <div>
+                      <span class="font-serif text-base text-charcoal">Grand Events</span>
+                      <p class="text-[11px] text-charcoal-soft">Weddings, graduations, send-offs</p>
+                    </div>
+                    <span class="w-4 h-4 rounded-full border-2 border-gold/50"></span>
                   </div>
-                  <p class="mt-1 text-[11px] text-charcoal-soft">Invite + thank-you + 1 free card</p>
-                </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-3">
+                2. Selected Package
               </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="package" value="standard" class="peer sr-only" checked />
+                  <div class="rounded-2xl border-2 border-ivory bg-cream/60 p-4 transition-all peer-checked:border-gold peer-checked:bg-blush/35">
+                    <div class="flex items-center justify-between">
+                      <span class="font-serif text-base text-charcoal">Standard</span>
+                      <span id="form-std-price" class="text-xs font-semibold text-gold-dark">49,999 TZS</span>
+                    </div>
+                    <p id="form-std-sub" class="mt-1 text-[11px] text-charcoal-soft">Single grand event invitation</p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="package" value="premium" class="peer sr-only" />
+                  <div class="rounded-2xl border-2 border-ivory bg-cream/60 p-4 transition-all peer-checked:border-gold peer-checked:bg-blush/35">
+                    <div class="flex items-center justify-between">
+                      <span class="font-serif text-base text-charcoal">Premium</span>
+                      <span id="form-prm-price" class="text-xs font-semibold text-gold-dark">99,999 TZS</span>
+                    </div>
+                    <p id="form-prm-sub" class="mt-1 text-[11px] text-charcoal-soft">Invite + thank-you + 1 free card</p>
+                  </div>
+                </label>
+              </div>
             </div>
           </div>
 
-          <!-- Name & Phone -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <hr class="border-gold/15" />
+
+          <!-- 2. Client & Event Basics -->
+          <div class="space-y-5">
+            <h3 class="font-serif text-xl text-charcoal">Event &amp; Contact Details</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="full-name" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                  Full Name *
+                </label>
+                <input
+                  id="full-name"
+                  name="fullName"
+                  type="text"
+                  required
+                  placeholder="e.g., Amina Hassan"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal placeholder:text-charcoal-soft/45 focus:outline-none focus:ring-2 focus:ring-gold/40"
+                />
+              </div>
+              <div>
+                <label for="phone" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                  Phone / WhatsApp *
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="e.g., +255 7XX XXX XXX"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal placeholder:text-charcoal-soft/45 focus:outline-none focus:ring-2 focus:ring-gold/40"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="event-type" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                  Event Type
+                </label>
+                <select
+                  id="event-type"
+                  name="eventType"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold/40 cursor-pointer"
+                >
+                  <option value="Wedding">Wedding</option>
+                  <option value="Send-Off / Kitchen Party">Send-Off / Kitchen Party</option>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Graduation">Graduation</option>
+                  <option value="Bridal / Baby Shower">Bridal / Baby Shower</option>
+                  <option value="Corporate">Corporate</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="event-date" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                  Event Date
+                </label>
+                <input
+                  id="event-date"
+                  name="eventDate"
+                  type="date"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold/40"
+                />
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-gold/15" />
+
+          <!-- 3. Event Theme, Color Code & Dress Code -->
+          <div class="space-y-5">
             <div>
-              <label for="full-name" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
-                Full Name *
+              <h3 class="font-serif text-xl text-charcoal">Event Theme, Color Code &amp; Dress Code</h3>
+              <p class="text-xs text-charcoal-soft font-light mt-1">
+                Personalize the exact look and guest styling instructions for your invitation.
+              </p>
+            </div>
+
+            <!-- Event Color Code Input -->
+            <div>
+              <label for="color-code" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                Event Color Code
               </label>
               <input
-                id="full-name"
-                name="fullName"
+                id="color-code"
+                name="colorCode"
                 type="text"
-                required
-                placeholder="e.g., Amina Hassan"
+                placeholder="e.g., Terracotta &amp; Cream, or paste hex codes"
                 class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal placeholder:text-charcoal-soft/45 focus:outline-none focus:ring-2 focus:ring-gold/40"
               />
+              <p class="mt-1.5 text-[11px] text-charcoal-soft/80 italic">
+                Not sure about colors? Tap a suggested palette below.
+              </p>
             </div>
-            <div>
-              <label for="phone" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
-                Phone / WhatsApp *
-              </label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                required
-                placeholder="e.g., +255 7XX XXX XXX"
-                class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal placeholder:text-charcoal-soft/45 focus:outline-none focus:ring-2 focus:ring-gold/40"
-              />
+
+            <!-- 15 Clickable Preset Color Swatches -->
+            <div id="palette-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+              <!-- Populated dynamically by JS -->
             </div>
+
+            <!-- Gender-Specific Dress Code -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+              <div>
+                <label for="dress-male" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                  Male Dress Code
+                </label>
+                <input
+                  id="dress-male"
+                  name="dressMale"
+                  type="text"
+                  placeholder="e.g., Black Suit / Traditional Wear / White Kanzu"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal placeholder:text-charcoal-soft/45 focus:outline-none focus:ring-2 focus:ring-gold/40"
+                />
+              </div>
+              <div>
+                <label for="dress-female" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                  Female Dress Code
+                </label>
+                <input
+                  id="dress-female"
+                  name="dressFemale"
+                  type="text"
+                  placeholder="e.g., Evening Gown / Kitenge / Satin Dress"
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal placeholder:text-charcoal-soft/45 focus:outline-none focus:ring-2 focus:ring-gold/40"
+                />
+              </div>
+            </div>
+            <p class="-mt-3 text-[11px] text-charcoal-soft/80 italic">
+              Leave blank if your event doesn't have a strict dress code.
+            </p>
           </div>
 
-          <!-- Event Type & Date -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <hr class="border-gold/15" />
+
+          <!-- 4. Venue Location & Schedule Upload -->
+          <div class="space-y-5">
+            <h3 class="font-serif text-xl text-charcoal">Venue &amp; Full Schedule</h3>
+
+            <!-- Venue Location -->
             <div>
-              <label for="event-type" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
-                Event Type
+              <label for="venue-location" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                Venue Location
               </label>
-              <select
-                id="event-type"
-                name="eventType"
-                class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold/40 cursor-pointer"
+              <input
+                id="venue-location"
+                name="venueLocation"
+                type="text"
+                placeholder="e.g., Mlimani City Hall or paste Google Maps link"
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal placeholder:text-charcoal-soft/45 focus:outline-none focus:ring-2 focus:ring-gold/40"
+              />
+              <p class="mt-1.5 text-[11px] text-charcoal-soft/80 italic">
+                Paste a Google Maps link so guests can tap straight to directions.
+              </p>
+            </div>
+
+            <!-- File Upload Dropzone -->
+            <div>
+              <label for="schedule-upload" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                Upload Full Event Schedule / Program
+              </label>
+              <label
+                for="schedule-upload"
+                id="schedule-dropzone"
+                class="flex flex-col items-center justify-center w-full px-5 py-6 rounded-2xl border-2 border-dashed border-gold/40 bg-cream/70 hover:bg-blush/30 hover:border-terracotta/60 transition-colors cursor-pointer text-center"
               >
-                <option value="Wedding">Wedding</option>
-                <option value="Send-Off / Kitchen Party">Send-Off / Kitchen Party</option>
-                <option value="Birthday">Birthday</option>
-                <option value="Graduation">Graduation</option>
-                <option value="Corporate">Corporate</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div>
-              <label for="event-date" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
-                Event Date
+                <svg class="w-8 h-8 text-gold-dark mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                <span class="text-xs sm:text-sm font-medium text-charcoal">
+                  Tap to upload PDF or photo of your itinerary
+                </span>
+                <span class="mt-1 text-[11px] text-charcoal-soft">
+                  Accepts PDF, JPG, PNG, or WEBP (max 10 MB)
+                </span>
+                <input
+                  id="schedule-upload"
+                  name="scheduleFile"
+                  type="file"
+                  accept=".pdf,image/*"
+                  class="sr-only"
+                />
               </label>
-              <input
-                id="event-date"
-                name="eventDate"
-                type="date"
-                class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-gold/40"
-              />
+
+              <!-- Selected File Pill -->
+              <div
+                id="schedule-file-info"
+                class="hidden mt-3 flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-blush/40 border border-terracotta/25 text-xs text-charcoal"
+              >
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span id="schedule-file-name" class="font-medium truncate"></span>
+                  <span id="schedule-file-size" class="text-[10px] text-charcoal-soft shrink-0"></span>
+                </div>
+                <button
+                  id="schedule-file-clear"
+                  type="button"
+                  aria-label="Remove file"
+                  class="text-[11px] font-medium text-terracotta hover:text-charcoal px-2 py-0.5 rounded-lg hover:bg-white/60 transition-colors cursor-pointer shrink-0"
+                >
+                  Remove
+                </button>
+              </div>
+              <p id="schedule-file-error" class="hidden mt-1.5 text-[11px] text-terracotta font-medium"></p>
+
+              <p class="mt-1.5 text-[11px] text-charcoal-soft/80 italic">
+                Have a handwritten or printed program? Snap a clear photo and upload it here (PDF or image).
+              </p>
+            </div>
+
+            <!-- Design Notes -->
+            <div>
+              <label for="design-notes" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
+                Additional Design Notes
+              </label>
+              <textarea
+                id="design-notes"
+                name="designNotes"
+                rows="3"
+                placeholder="Any special wording, RSVP numbers, or extra inspiration you'd like included..."
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal placeholder:text-charcoal-soft/45 focus:outline-none focus:ring-2 focus:ring-gold/40 resize-none"
+              ></textarea>
             </div>
           </div>
 
-          <!-- Design Notes -->
-          <div>
-            <label for="design-notes" class="block text-[11px] uppercase tracking-[0.18em] text-charcoal-soft font-medium mb-2">
-              Design Notes / Preferred Colors
-            </label>
-            <textarea
-              id="design-notes"
-              name="designNotes"
-              rows="3"
-              placeholder="Tell us your theme colors, wording ideas, or any special details you'd like included..."
-              class="w-full px-4 py-3 rounded-xl bg-cream border border-gold/25 text-sm text-charcoal placeholder:text-charcoal-soft/45 focus:outline-none focus:ring-2 focus:ring-gold/40 resize-none"
-            ></textarea>
+          <!-- Live Order Summary Box -->
+          <div class="rounded-2xl bg-ivory/80 border border-gold/30 p-5 sm:p-6">
+            <div class="flex items-center justify-between border-b border-gold/20 pb-3 mb-3.5">
+              <span class="text-[11px] uppercase tracking-[0.2em] text-gold-dark font-semibold">Live Order Summary</span>
+              <span id="summary-price" class="font-serif text-xl sm:text-2xl text-charcoal font-medium">49,999 TZS</span>
+            </div>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs">
+              <div class="flex justify-between sm:block">
+                <dt class="text-charcoal-soft">Event Size</dt>
+                <dd id="summary-size" class="font-medium text-charcoal sm:mt-0.5">Grand Events</dd>
+              </div>
+              <div class="flex justify-between sm:block">
+                <dt class="text-charcoal-soft">Package</dt>
+                <dd id="summary-package" class="font-medium text-charcoal sm:mt-0.5">Standard Package</dd>
+              </div>
+              <div class="flex justify-between sm:block">
+                <dt class="text-charcoal-soft">Event Color Code</dt>
+                <dd id="summary-color" class="font-medium text-charcoal sm:mt-0.5 truncate">Not selected</dd>
+              </div>
+              <div class="flex justify-between sm:block">
+                <dt class="text-charcoal-soft">Venue Location</dt>
+                <dd id="summary-venue" class="font-medium text-charcoal sm:mt-0.5 truncate">Not specified</dd>
+              </div>
+              <div class="flex justify-between sm:block">
+                <dt class="text-charcoal-soft">Male Dress Code</dt>
+                <dd id="summary-dress-male" class="font-medium text-charcoal sm:mt-0.5 truncate">Flexible / None</dd>
+              </div>
+              <div class="flex justify-between sm:block">
+                <dt class="text-charcoal-soft">Female Dress Code</dt>
+                <dd id="summary-dress-female" class="font-medium text-charcoal sm:mt-0.5 truncate">Flexible / None</dd>
+              </div>
+              <div class="flex justify-between sm:block sm:col-span-2">
+                <dt class="text-charcoal-soft">Uploaded Schedule</dt>
+                <dd id="summary-file" class="font-medium text-charcoal sm:mt-0.5 truncate">None attached</dd>
+              </div>
+            </dl>
           </div>
 
           <!-- Action Buttons -->
-          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <div class="pt-1 flex flex-col sm:flex-row gap-3">
             <button
               id="btn-whatsapp"
               type="button"
@@ -700,6 +919,100 @@
         </form>
       </div>
     </section>
+
+    <!-- =========================================================
+         6. COLLAPSIBLE ABOUT US & TERMS & CONDITIONS SECTION
+         ========================================================= -->
+    <section id="about-terms" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-ivory/60 border-t border-gold/15">
+      <div class="max-w-3xl mx-auto space-y-4">
+        <div class="text-center mb-6 reveal">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-terracotta font-medium">Good to Know</span>
+          <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-charcoal font-normal">
+            About Us &amp; Terms
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-charcoal-soft font-light">
+            Tap either section below whenever you'd like to learn more about our studio or ordering guidelines.
+          </p>
+        </div>
+
+        <!-- Dropdown 1: About Us -->
+        <div class="reveal rounded-2xl bg-white border border-gold/25 shadow-sm overflow-hidden">
+          <button
+            type="button"
+            class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-cream/60 transition-colors cursor-pointer"
+            aria-expanded="false"
+            aria-controls="panel-about"
+          >
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl text-charcoal">About Us</h3>
+              <p class="text-[11px] text-charcoal-soft font-light mt-0.5">Who we are, what we design &amp; our goal</p>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-gold-dark shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="panel-about" class="accordion-panel hidden px-6 pb-6 pt-1 text-sm text-charcoal-soft leading-relaxed space-y-4 border-t border-gold/10">
+            <p>
+              <strong class="text-charcoal font-medium">Laminae</strong> is a dedicated creative design group specializing in both <strong class="text-charcoal font-medium">custom digital event cards</strong> and <strong class="text-charcoal font-medium">event posters</strong> tailored for websites, social media, and personal celebrations.
+            </p>
+            <p>
+              Our goal is simple: to reach out and ensure every invitation feels <span class="italic text-gold-dark">unique, personal, and full of lasting memories</span>—not just a single passing day. We believe meaningful design should be accessible, which is why we pair bespoke craftsmanship with affordable options and fast, efficient collaboration.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="rounded-xl bg-cream/80 border border-gold/20 p-3.5">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-terracotta font-semibold">What We Design</p>
+                <p class="mt-1 text-xs text-charcoal-soft">Invitations, thank-you cards, send-off suites, and social media / web event posters.</p>
+              </div>
+              <div class="rounded-xl bg-cream/80 border border-gold/20 p-3.5">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-terracotta font-semibold">Our Process</p>
+                <p class="mt-1 text-xs text-charcoal-soft">Share your colors, venue &amp; schedule; we craft a custom proof and refine it with you.</p>
+              </div>
+              <div class="rounded-xl bg-cream/80 border border-gold/20 p-3.5">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-terracotta font-semibold">Client-First Care</p>
+                <p class="mt-1 text-xs text-charcoal-soft">Clear WhatsApp communication, thoughtful revisions, and crisp HD delivery ready to share.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown 2: Terms & Conditions -->
+        <div class="reveal rounded-2xl bg-white border border-gold/25 shadow-sm overflow-hidden">
+          <button
+            type="button"
+            class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-cream/60 transition-colors cursor-pointer"
+            aria-expanded="false"
+            aria-controls="panel-terms"
+          >
+            <div>
+              <h3 class="font-serif text-lg sm:text-xl text-charcoal">Terms &amp; Conditions</h3>
+              <p class="text-[11px] text-charcoal-soft font-light mt-0.5">Timelines, event details &amp; friendly guidelines</p>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-gold-dark shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="panel-terms" class="accordion-panel hidden px-6 pb-6 pt-1 text-sm text-charcoal-soft leading-relaxed space-y-3 border-t border-gold/10">
+            <ul class="space-y-3 list-disc pl-5 marker:text-gold-dark">
+              <li>
+                <strong class="text-charcoal font-medium">Complete Event Details:</strong> Please share as many accurate details as possible—including full names, times, venue or Google Maps link, color code, dress code, and your full schedule/program—so your design is complete and error-free.
+              </li>
+              <li>
+                <strong class="text-charcoal font-medium">At Least One Week (7 Days) Notice:</strong> Kindly place your order and confirm your event date at least <strong class="text-charcoal font-medium">one week ahead of the event</strong>. This gives us comfortable time to design, polish, and complete revisions without last-minute rush, distractions, or unwanted stress.
+              </li>
+              <li>
+                <strong class="text-charcoal font-medium">Revisions Included:</strong> Each package includes dedicated revision rounds (1–3 rounds depending on your selected bundle) to make sure wording, colors, and layout match your vision.
+              </li>
+              <li>
+                <strong class="text-charcoal font-medium">Delivery Formats:</strong> Final designs are delivered in high-resolution digital formats (PNG/PDF) optimized for crisp sharing on WhatsApp, social media, and event websites.
+              </li>
+              <li>
+                <strong class="text-charcoal font-medium">Respectful Timelines:</strong> Quick feedback during the review stage helps us deliver your card smoothly and on schedule so you can focus on enjoying your celebration.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- =========================================================
@@ -714,6 +1027,9 @@
 
       <!-- Direct Contact Links (replace placeholder handles/numbers with your own) -->
       <div class="flex flex-wrap items-center justify-center gap-6 text-xs uppercase tracking-[0.16em]">
+        <a href="#about-terms" class="hover:text-gold transition-colors">
+          About &amp; Terms
+        </a>
         <a href="https://instagram.com/laminae.tz" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
           Instagram
         </a>
@@ -780,6 +1096,96 @@
     // (country code + number, no "+" or spaces)
     // ---------------------------------------------------------
     const WHATSAPP_NUMBER = '255792946638';
+
+    // ---------------------------------------------------------
+    // Tiered Pricing Configuration (Small vs. Grand Events)
+    // ---------------------------------------------------------
+    const PRICING_TIERS = {
+      small: {
+        label: 'Small Events',
+        standard: {
+          badge: 'Intimate Event',
+          desc: 'Ideal for intimate birthdays, showers, or dinners needing one stunning digital invitation.',
+          price: '39,999',
+          sub: 'Single intimate event invitation',
+          features: [
+            'Custom digital invitation card for a single intimate event',
+            'High-res WhatsApp-ready PNG / PDF formats',
+            '1 round of revisions',
+          ],
+        },
+        premium: {
+          desc: 'Complete intimate celebration suite with matching invitation, thank-you card, and priority styling.',
+          price: '49,999',
+          sub: 'Invite + thank-you + animated intro',
+          features: [
+            'Custom invitation card + matching thank-you card',
+            'Animated intro & multiple event formats',
+            '2 rounds of revisions',
+            'Priority delivery',
+          ],
+        },
+      },
+      grand: {
+        label: 'Grand Events',
+        standard: {
+          badge: 'Single Grand Event',
+          desc: 'Ideal for a single grand celebration where you need one stunning, ready-to-share digital invitation.',
+          price: '49,999',
+          sub: 'Single grand event invitation',
+          features: [
+            'Custom digital invitation card for a single grand event',
+            'RSVP & Google Maps details formatting',
+            'High-res WhatsApp-ready PNG / PDF formats',
+            '1 round of revisions',
+          ],
+        },
+        premium: {
+          desc: 'The complete celebration suite for hosts who want matching invitations, thank-you cards, and multi-event coverage.',
+          price: '99,999',
+          sub: 'Invite + thank-you + 1 free card',
+          features: [
+            'Custom digital invitation card + matching thank-you card',
+            'Coverage for multiple events (Kitchen Party / Send-Off / Wedding)',
+            '<strong class="text-gold font-medium">Bonus Perk:</strong> 1 free additional card for any future date',
+            'Priority delivery & 3 rounds of revisions',
+          ],
+        },
+      },
+    };
+
+    // ---------------------------------------------------------
+    // 15 Wedding & Event Color Palettes
+    // ---------------------------------------------------------
+    const COLOR_PALETTES = [
+      { name: 'Terracotta & Cream', colors: ['#C66B3D', '#E2955A', '#F3D5B5', '#FAF0E4'] },
+      { name: 'Emerald & Gold', colors: ['#1B4332', '#4F7759', '#C9A24B', '#EFE2C6'] },
+      { name: 'Navy & Blush', colors: ['#1B3046', '#D8A0A6', '#F2CFCB', '#EFE0D1'] },
+      { name: 'Sage & Champagne', colors: ['#8F9E84', '#BDC6AE', '#E6D3B3', '#FAF3E6'] },
+      { name: 'Dusty Blue & Ivory', colors: ['#7B9BAE', '#B9CDD9', '#F5F2EA', '#E5DDD0'] },
+      { name: 'Burgundy & Gold', colors: ['#5C1A22', '#8B2635', '#C9A24B', '#EFE2C6'] },
+      { name: 'Lavender & Sage', colors: ['#9B8CA8', '#C9BFD1', '#B3C1A3', '#F5EBDD'] },
+      { name: 'Mocha & Cream', colors: ['#8D6E53', '#C1A98E', '#E5D4BE', '#F6EFE6'] },
+      { name: 'Butter Yellow & Blue', colors: ['#F7D97E', '#FBEAB0', '#9EB8CE', '#8CA6BE'] },
+      { name: 'Black & White', colors: ['#141414', '#4A4A4A', '#F8F8F8', '#DCDCDC'] },
+      { name: 'Peach & Coral', colors: ['#FBCBA5', '#F5AC84', '#F7BFA6', '#FADFD1'] },
+      { name: 'Mauve & Taupe', colors: ['#B38A96', '#CEAFB7', '#D9C4BC', '#D6C9BC'] },
+      { name: 'Forest Green & Rust', colors: ['#495E44', '#849678', '#A85B32', '#DFC8B0'] },
+      { name: 'Cherry Red & Blush', colors: ['#A31E22', '#B8292F', '#EBC3C1', '#F5E1DE'] },
+      { name: 'Champagne & Pearl', colors: ['#DFCCA9', '#EFE1C6', '#EFECE6', '#FAF8F4'] },
+      { name: 'Olive & Ivory', colors: ['#556B2F', '#8A9A5B', '#EDE6D6', '#FAF8F2'] },
+      { name: 'Plum & Rose Gold', colors: ['#5E2D4C', '#915C7C', '#D8A49B', '#F4E5DF'] },
+      { name: 'Royal Blue & Gold', colors: ['#1E3A8A', '#3B5BA9', '#D4AF37', '#F5ECD7'] },
+      { name: 'Teal & Copper', colors: ['#0F5C6E', '#3A8891', '#C87D55', '#F3E5DC'] },
+      { name: 'All White & Silver', colors: ['#FFFFFF', '#F3F4F6', '#CBD5E1', '#94A3B8'] },
+      { name: 'Sunset Terracotta & Amber', colors: ['#B85032', '#D97B48', '#E9B464', '#FAF0E1'] },
+      { name: 'Berry & Cream', colors: ['#7A1F4B', '#B4436C', '#E8B8C7', '#FAF2F4'] },
+      { name: 'Slate & Blush', colors: ['#4A5568', '#7B8794', '#E8C5C8', '#F8F4F4'] },
+      { name: 'Sand & Espresso', colors: ['#3E2C23', '#7A5C48', '#CBB69D', '#F3ECE2'] },
+    ];
+
+    let activeTier = 'grand';
+    let attachedFile = null;
 
     // ---------------------------------------------------------
     // Portfolio Items (Editorial HTML/CSS/SVG Digital Cards)
@@ -910,112 +1316,182 @@
     ];
 
     // ---------------------------------------------------------
-    // Render Portfolio Grid
+    // Render Tiered Pricing Cards & Sync Form Prices
     // ---------------------------------------------------------
-    const portfolioGrid = document.getElementById('portfolio-grid');
-    const filterBtns = document.querySelectorAll('.filter-btn');
+    const checkIconGold = `<svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`;
 
-    function renderPortfolio(filter = 'all') {
-      const items =
-        filter === 'all'
-          ? portfolioItems
-          : portfolioItems.filter((item) => item.category === filter);
+    function renderPricingTier(tierKey) {
+      activeTier = tierKey;
+      const tier = PRICING_TIERS[tierKey];
 
-      portfolioGrid.innerHTML = items
-        .map(
-          (item) => `
-            <button
-              type="button"
-              data-card-id="${item.id}"
-              class="portfolio-card group text-left w-full focus:outline-none cursor-pointer"
-            >
-              <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden shadow-md">
-                ${item.renderCard()}
-              </div>
-              <div class="mt-4 flex items-center justify-between px-1">
-                <div>
-                  <h3 class="font-serif text-lg text-charcoal group-hover:text-gold-dark transition-colors">${item.title}</h3>
-                  <p class="text-[11px] uppercase tracking-[0.16em] text-charcoal-soft mt-0.5">${item.label}</p>
-                </div>
-                <span class="w-8 h-8 rounded-full border border-gold/30 flex items-center justify-center text-gold-dark group-hover:bg-charcoal group-hover:text-cream group-hover:border-charcoal transition-all">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                </span>
-              </div>
-            </button>
-          `
-        )
+      // Toggle button visual state
+      document.querySelectorAll('.tier-toggle-btn').forEach((btn) => {
+        const isActive = btn.dataset.tierToggle === tierKey;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive
+          ? 'tier-toggle-btn px-5 sm:px-6 py-2.5 rounded-full text-xs font-medium tracking-[0.08em] transition-all cursor-pointer bg-charcoal text-cream shadow-sm'
+          : 'tier-toggle-btn px-5 sm:px-6 py-2.5 rounded-full text-xs font-medium tracking-[0.08em] transition-all cursor-pointer text-charcoal-soft hover:text-charcoal';
+      });
+
+      // Standard Card
+      document.getElementById('std-badge').textContent = tier.standard.badge;
+      document.getElementById('std-desc').textContent = tier.standard.desc;
+      document.getElementById('std-price').textContent = tier.standard.price;
+      document.getElementById('std-features').innerHTML = tier.standard.features
+        .map((f) => `<li class="flex items-start gap-3">${checkIconGold}<span>${f}</span></li>`)
         .join('');
 
-      // Attach click handlers to open preview modal
-      portfolioGrid.querySelectorAll('[data-card-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = portfolioItems.find((p) => p.id === btn.dataset.cardId);
-          if (item) openModal(item);
-        });
-      });
+      // Premium Card
+      document.getElementById('prm-desc').textContent = tier.premium.desc;
+      document.getElementById('prm-price').textContent = tier.premium.price;
+      document.getElementById('prm-features').innerHTML = tier.premium.features
+        .map((f) => `<li class="flex items-start gap-3">${checkIconGold}<span>${f}</span></li>`)
+        .join('');
+
+      // Sync Order Form Radio Sub-labels
+      document.getElementById('form-std-price').textContent = `${tier.standard.price} TZS`;
+      document.getElementById('form-std-sub').textContent = tier.standard.sub;
+      document.getElementById('form-prm-price').textContent = `${tier.premium.price} TZS`;
+      document.getElementById('form-prm-sub').textContent = tier.premium.sub;
+
+      updateLiveSummary();
     }
 
-    // Filter pill clicks
-    filterBtns.forEach((btn) => {
+    document.querySelectorAll('.tier-toggle-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        filterBtns.forEach((b) => {
-          const active = b.dataset.filter === filter;
-          b.className = active
-            ? 'filter-btn px-5 py-2 rounded-full text-xs font-medium uppercase tracking-[0.15em] transition-all cursor-pointer bg-charcoal text-cream shadow-sm'
-            : 'filter-btn px-5 py-2 rounded-full text-xs font-medium uppercase tracking-[0.15em] transition-all cursor-pointer bg-white/80 text-charcoal-soft border border-gold/25 hover:border-gold';
-        });
-        renderPortfolio(filter);
+        const tierKey = btn.dataset.tierToggle;
+        renderPricingTier(tierKey);
+        const sizeRadio = document.querySelector(`input[name="eventSize"][value="${tierKey}"]`);
+        if (sizeRadio) sizeRadio.checked = true;
+        updateLiveSummary();
       });
     });
 
     // ---------------------------------------------------------
-    // Preview Modal Logic
+    // Render 15 Color Palette Swatches
     // ---------------------------------------------------------
-    const modal = document.getElementById('preview-modal');
-    const modalBody = document.getElementById('modal-body');
-    const modalTitle = document.getElementById('modal-title');
-    const modalSubtitle = document.getElementById('modal-subtitle');
-    const modalClose = document.getElementById('modal-close');
-    const modalOrderLink = document.getElementById('modal-order-link');
+    const paletteGrid = document.getElementById('palette-grid');
+    const colorCodeInput = document.getElementById('color-code');
 
-    function openModal(item) {
-      modalBody.innerHTML = `<div class="aspect-[4/5] w-full">${item.renderCard()}</div>`;
-      modalTitle.textContent = item.title;
-      modalSubtitle.textContent = item.label;
-      modal.classList.add('is-open');
+    function renderPalettes() {
+      paletteGrid.innerHTML = COLOR_PALETTES.map(
+        (p, idx) => `
+          <button
+            type="button"
+            data-palette-idx="${idx}"
+            class="swatch-card text-left rounded-xl border border-gold/25 bg-cream/60 p-2.5 cursor-pointer focus:outline-none"
+          >
+            <div class="flex items-center -space-x-1 mb-2">
+              ${p.colors
+                .map(
+                  (hex) =>
+                    `<span class="w-5 h-5 rounded-full border border-white shadow-sm inline-block" style="background-color:${hex};"></span>`
+                )
+                .join('')}
+            </div>
+            <span class="block text-[11px] font-medium text-charcoal leading-tight">${p.name}</span>
+          </button>
+        `
+      ).join('');
+
+      paletteGrid.querySelectorAll('[data-palette-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const palette = COLOR_PALETTES[Number(btn.dataset.paletteIdx)];
+          paletteGrid.querySelectorAll('.swatch-card').forEach((c) => c.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          colorCodeInput.value = `${palette.name} (${palette.colors.join(', ')})`;
+          updateLiveSummary();
+        });
+      });
     }
 
-    function closeModal() {
-      modal.classList.remove('is-open');
+    // Clear active swatch highlight if user manually edits the text to something else
+    colorCodeInput.addEventListener('input', () => {
+      paletteGrid.querySelectorAll('.swatch-card').forEach((c) => c.classList.remove('is-selected'));
+      updateLiveSummary();
+    });
+
+    // ---------------------------------------------------------
+    // File Upload Handling (Schedule / Program)
+    // ---------------------------------------------------------
+    const scheduleInput = document.getElementById('schedule-upload');
+    const scheduleFileInfo = document.getElementById('schedule-file-info');
+    const scheduleFileName = document.getElementById('schedule-file-name');
+    const scheduleFileSize = document.getElementById('schedule-file-size');
+    const scheduleFileClear = document.getElementById('schedule-file-clear');
+    const scheduleFileError = document.getElementById('schedule-file-error');
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
     }
 
-    modalClose.addEventListener('click', closeModal);
-    modalOrderLink.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
+    function clearUploadedFile() {
+      attachedFile = null;
+      scheduleInput.value = '';
+      scheduleFileInfo.classList.add('hidden');
+      scheduleFileError.classList.add('hidden');
+      updateLiveSummary();
+    }
+
+    scheduleInput.addEventListener('change', () => {
+      const file = scheduleInput.files[0];
+      scheduleFileError.classList.add('hidden');
+
+      if (!file) {
+        clearUploadedFile();
+        return;
+      }
+
+      const validType = file.type === 'application/pdf' || file.type.startsWith('image/');
+      if (!validType) {
+        clearUploadedFile();
+        scheduleFileError.textContent = 'Please upload a valid PDF or image file (JPG, PNG, WEBP).';
+        scheduleFileError.classList.remove('hidden');
+        return;
+      }
+
+      const maxBytes = 10 * 1024 * 1024; // 10 MB
+      if (file.size > maxBytes) {
+        clearUploadedFile();
+        scheduleFileError.textContent = 'File is too large. Please keep it under 10 MB.';
+        scheduleFileError.classList.remove('hidden');
+        return;
+      }
+
+      attachedFile = file;
+      scheduleFileName.textContent = file.name;
+      scheduleFileSize.textContent = formatFileSize(file.size);
+      scheduleFileInfo.classList.remove('hidden');
+      updateLiveSummary();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
+
+    scheduleFileClear.addEventListener('click', clearUploadedFile);
 
     // ---------------------------------------------------------
     // Package Selection -> Pre-fill Order Form & Scroll
     // ---------------------------------------------------------
     document.querySelectorAll('.select-package-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const chosen = btn.dataset.selectPackage;
-        const targetVal =
-          chosen === 'premium'
-            ? 'Premium Package — 99,999 TSH'
-            : 'Standard Package — 49,999 TSH';
-        const radio = document.querySelector(`input[name="package"][value="${targetVal}"]`);
-        if (radio) radio.checked = true;
+        const chosenPkg = btn.dataset.selectPackage;
+        const sizeRadio = document.querySelector(`input[name="eventSize"][value="${activeTier}"]`);
+        const pkgRadio = document.querySelector(`input[name="package"][value="${chosenPkg}"]`);
+        if (sizeRadio) sizeRadio.checked = true;
+        if (pkgRadio) pkgRadio.checked = true;
+        updateLiveSummary();
         document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
       });
+    });
+
+    // Keep pricing toggle & form radio in sync when toggled inside form
+    document.querySelectorAll('input[name="eventSize"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        renderPricingTier(radio.value);
+      });
+    });
+    document.querySelectorAll('input[name="package"]').forEach((radio) => {
+      radio.addEventListener('change', updateLiveSummary);
     });
 
     // ---------------------------------------------------------
@@ -1029,19 +1505,7 @@
     });
 
     // ---------------------------------------------------------
-    // Mobile Navigation Menu
-    // ---------------------------------------------------------
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // ---------------------------------------------------------
-    // Order Form: WhatsApp Redirect & In-Page Confirmation
+    // Order Form: Live Summary, WhatsApp Redirect & Confirmation
     // ---------------------------------------------------------
     const orderForm = document.getElementById('order-form');
     const btnWhatsApp = document.getElementById('btn-whatsapp');
@@ -1050,40 +1514,90 @@
 
     function getOrderData() {
       const formData = new FormData(orderForm);
+      const sizeKey = formData.get('eventSize') || activeTier;
+      const pkgKey = formData.get('package') || 'standard';
+      const tier = PRICING_TIERS[sizeKey];
+      const pkg = tier[pkgKey];
+
       return {
-        packageName: formData.get('package') || 'Standard Package — 49,999 TSH',
+        sizeKey,
+        sizeLabel: tier.label,
+        pkgKey,
+        pkgName: pkgKey === 'premium' ? 'Premium Package' : 'Standard Package',
+        price: `${pkg.price} TZS`,
         fullName: (formData.get('fullName') || '').trim(),
         phone: (formData.get('phone') || '').trim(),
         eventType: formData.get('eventType') || 'Wedding',
         eventDate: formData.get('eventDate') || 'Not specified',
-        designNotes: (formData.get('designNotes') || '').trim() || 'None yet',
+        colorCode: (formData.get('colorCode') || '').trim(),
+        dressMale: (formData.get('dressMale') || '').trim(),
+        dressFemale: (formData.get('dressFemale') || '').trim(),
+        venueLocation: (formData.get('venueLocation') || '').trim(),
+        designNotes: (formData.get('designNotes') || '').trim(),
+        scheduleFileName: attachedFile ? `${attachedFile.name} (${formatFileSize(attachedFile.size)})` : '',
       };
     }
 
+    function updateLiveSummary() {
+      const d = getOrderData();
+      document.getElementById('summary-size').textContent = d.sizeLabel;
+      document.getElementById('summary-package').textContent = d.pkgName;
+      document.getElementById('summary-price').textContent = d.price;
+      document.getElementById('summary-color').textContent = d.colorCode || 'Not selected';
+      document.getElementById('summary-venue').textContent = d.venueLocation || 'Not specified';
+      document.getElementById('summary-dress-male').textContent = d.dressMale || 'Flexible / None';
+      document.getElementById('summary-dress-female').textContent = d.dressFemale || 'Flexible / None';
+      document.getElementById('summary-file').textContent = d.scheduleFileName || 'None attached';
+    }
+
+    ['venue-location', 'dress-male', 'dress-female'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateLiveSummary);
+    });
+
     btnWhatsApp.addEventListener('click', () => {
       const data = getOrderData();
-      const message = [
+      const lines = [
         `Hello Laminae! I'd like to order a custom digital event card.`,
         ``,
-        `• Package: ${data.packageName}`,
+        `• Event Size: ${data.sizeLabel}`,
+        `• Package: ${data.pkgName} — ${data.price}`,
         `• Name: ${data.fullName || '—'}`,
         `• Phone: ${data.phone || '—'}`,
         `• Event Type: ${data.eventType}`,
         `• Event Date: ${data.eventDate}`,
-        `• Design Notes: ${data.designNotes}`,
-      ].join('\n');
+        `• Color Code: ${data.colorCode || 'Not selected'}`,
+        `• Male Dress Code: ${data.dressMale || 'Flexible / None'}`,
+        `• Female Dress Code: ${data.dressFemale || 'Flexible / None'}`,
+        `• Venue: ${data.venueLocation || 'Not specified'}`,
+        `• Notes: ${data.designNotes || 'None yet'}`,
+      ];
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      if (data.scheduleFileName) {
+        lines.push(`• Schedule File: ${data.scheduleFileName} (I will attach this file directly here in WhatsApp)`);
+      }
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
       window.open(url, '_blank', 'noopener,noreferrer');
     });
 
     orderForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = getOrderData();
-      confirmationDetails.textContent = `Thank you, ${data.fullName || 'friend'}! Your inquiry for the ${data.packageName} (${data.eventType}) has been noted. We will contact you shortly on ${data.phone || 'your provided number'}.`;
+      confirmationDetails.innerHTML = `
+        <p><strong>Client:</strong> ${data.fullName || '—'} (${data.phone || '—'})</p>
+        <p><strong>Tier &amp; Package:</strong> ${data.sizeLabel} — ${data.pkgName} (<strong>${data.price}</strong>)</p>
+        <p><strong>Event:</strong> ${data.eventType} &middot; ${data.eventDate}</p>
+        <p><strong>Color Code:</strong> ${data.colorCode || 'Not selected'}</p>
+        <p><strong>Dress Code:</strong> Male: ${data.dressMale || 'Flexible'} | Female: ${data.dressFemale || 'Flexible'}</p>
+        <p><strong>Venue:</strong> ${data.venueLocation || 'Not specified'}</p>
+        <p><strong>Schedule File:</strong> ${data.scheduleFileName || 'None attached'}</p>
+      `;
       confirmationBox.classList.remove('hidden');
       confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
       orderForm.reset();
+      paletteGrid.querySelectorAll('.swatch-card').forEach((c) => c.classList.remove('is-selected'));
+      clearUploadedFile();
+      renderPricingTier(activeTier);
     });
 
     // ---------------------------------------------------------
@@ -1103,8 +1617,110 @@
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
+    // ---------------------------------------------------------
+    // Render Portfolio Grid, Filter Pills & Preview Modal
+    // ---------------------------------------------------------
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    const previewModal = document.getElementById('preview-modal');
+    const modalBody = document.getElementById('modal-body');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalClose = document.getElementById('modal-close');
+    const modalOrderLink = document.getElementById('modal-order-link');
+
+    function openPreviewModal(item) {
+      modalBody.innerHTML = `<div class="aspect-[4/5] w-full">${item.renderCard()}</div>`;
+      modalTitle.textContent = item.title;
+      modalSubtitle.textContent = item.label;
+      previewModal.classList.add('is-open');
+    }
+
+    function closePreviewModal() {
+      previewModal.classList.remove('is-open');
+    }
+
+    function renderPortfolio(filter = 'all') {
+      const items =
+        filter === 'all'
+          ? portfolioItems
+          : portfolioItems.filter((item) => item.category === filter);
+
+      portfolioGrid.innerHTML = items
+        .map(
+          (item) => `
+            <button
+              type="button"
+              data-portfolio-id="${item.id}"
+              class="portfolio-card group text-left w-full focus:outline-none cursor-pointer"
+            >
+              <div class="aspect-[4/5] w-full rounded-2xl overflow-hidden shadow-sm">
+                ${item.renderCard()}
+              </div>
+              <div class="mt-3.5 px-1 flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-lg text-charcoal group-hover:text-gold-dark transition-colors">
+                    ${item.title}
+                  </h3>
+                  <p class="text-[11px] uppercase tracking-[0.16em] text-charcoal-soft">
+                    ${item.label}
+                  </p>
+                </div>
+                <span class="text-[10px] uppercase tracking-[0.16em] text-terracotta font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                  Preview &rarr;
+                </span>
+              </div>
+            </button>
+          `
+        )
+        .join('');
+
+      portfolioGrid.querySelectorAll('[data-portfolio-id]').forEach((cardBtn) => {
+        cardBtn.addEventListener('click', () => {
+          const item = portfolioItems.find((p) => p.id === cardBtn.dataset.portfolioId);
+          if (item) openPreviewModal(item);
+        });
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          const isActive = b === btn;
+          b.className = isActive
+            ? 'filter-btn px-5 py-2 rounded-full text-xs font-medium uppercase tracking-[0.15em] transition-all cursor-pointer bg-charcoal text-cream shadow-sm'
+            : 'filter-btn px-5 py-2 rounded-full text-xs font-medium uppercase tracking-[0.15em] transition-all cursor-pointer bg-white/80 text-charcoal-soft border border-gold/25 hover:border-gold';
+        });
+        renderPortfolio(filter);
+      });
+    });
+
+    modalClose.addEventListener('click', closePreviewModal);
+    modalOrderLink.addEventListener('click', closePreviewModal);
+    previewModal.addEventListener('click', (e) => {
+      if (e.target === previewModal) closePreviewModal();
+    });
+
+    // ---------------------------------------------------------
+    // About Us & Terms Accordion Dropdowns (Closed by default)
+    // ---------------------------------------------------------
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const panelId = trigger.getAttribute('aria-controls');
+        const panel = document.getElementById(panelId);
+        const chevron = trigger.querySelector('.accordion-chevron');
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+        if (panel) panel.classList.toggle('hidden', isOpen);
+        if (chevron) chevron.classList.toggle('rotate-180', !isOpen);
+      });
+    });
+
     // Initial render
     renderPortfolio('all');
+    renderPalettes();
+    renderPricingTier('grand');
   </script>
 </body>
 </html>
